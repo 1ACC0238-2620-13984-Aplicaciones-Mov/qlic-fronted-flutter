@@ -5,10 +5,8 @@ import 'auth_controller.dart';
 
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({super.key, required this.title, required this.children});
-
   final String title;
   final List<Widget> children;
-
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
@@ -23,6 +21,17 @@ class AuthScaffold extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Center(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Image.asset(
+                        'assets/logo_mark.png',
+                        height: 96,
+                        semanticLabel: 'Qlic',
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
                   Text(
                     s.t('appName'),
                     textAlign: TextAlign.center,
