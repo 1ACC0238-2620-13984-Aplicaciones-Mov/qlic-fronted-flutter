@@ -23,6 +23,9 @@ class DevicesController extends ChangeNotifier {
 
   int get onlineCount => devices.where((d) => d.status == 'ONLINE').length;
 
+  List<String> get waterPointIds =>
+      devices.map((d) => d.waterPointId).whereType<String>().toSet().toList();
+
   Future<void> load() async {
     loading = true;
     errorKey = null;
@@ -39,6 +42,50 @@ class DevicesController extends ChangeNotifier {
     }
     loading = false;
     notifyListeners();
+  }
+
+  Future<String?> register({
+    required String qrCodePayload,
+    required String serialNumber,
+    required String model,
+    required AppStrings s,
+  }) async {
+    try {
+      final device = await _api.registerDevice(
+        qrCodePayload: qrCodePayload,
+        serialNumber: serialNumber,
+        model: model,
+        accountId: _accountId,
+      );
+      devices = [...devices, device];
+      notifyListeners();
+      return null;
+    } on ApiException catch (e) {
+      return e.message;
+    } on NetworkException {
+      return s.t('errNetwork');
+    } catch (_) {
+      return s.t('errGeneric');
+    }
+  }
+
+  Future<String?> assignWaterPoint(
+      String deviceId,
+      String waterPointId,
+      AppStrings s,
+      ) async {
+    try {
+      final updated = await _api.assignWaterPoint(deviceId, waterPointId);
+      devices = [for (final d in devices) d.id == updated.id ? updated : d];
+      notifyListeners();
+      return null;
+    } on ApiException catch (e) {
+      return e.message;
+    } on NetworkException {
+      return s.t('errNetwork');
+    } catch (_) {
+      return s.t('errGeneric');
+    }
   }
 
   @override
