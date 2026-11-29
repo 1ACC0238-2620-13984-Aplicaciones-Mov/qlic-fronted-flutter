@@ -24,10 +24,9 @@ class QlicApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      // The first locale is the fallback: English by default.
       supportedLocales: AppStrings.supportedLocales,
       home: Consumer<SessionNotifier>(
-        builder: (_, session, __) =>
+        builder: (_, session, _) =>
         session.isSignedIn ? const MainShell() : const SignInPage(),
       ),
     );
