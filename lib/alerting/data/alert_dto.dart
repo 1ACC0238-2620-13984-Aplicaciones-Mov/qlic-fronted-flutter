@@ -9,17 +9,19 @@ class AlertDto {
     required this.estimatedVolumeLiters,
     required this.estimatedCostSoles,
     required this.recommendedAction,
+    this.acknowledgedAction,
   });
 
   final String id;
   final String accountId;
   final String? waterPointId;
-  final String state; 
-  final String urgency;
+  final String state;
+  final String urgency; 
   final String detectedAt;
   final double estimatedVolumeLiters;
   final double estimatedCostSoles;
   final String recommendedAction;
+  final String? acknowledgedAction;
 
   factory AlertDto.fromJson(Map<String, dynamic> json) => AlertDto(
     id: json['id'] as String,
@@ -31,5 +33,6 @@ class AlertDto {
     estimatedVolumeLiters: (json['estimatedVolumeLiters'] as num).toDouble(),
     estimatedCostSoles: (json['estimatedCostSoles'] as num).toDouble(),
     recommendedAction: (json['recommendedAction'] as String?) ?? '',
+    acknowledgedAction: json['acknowledgedAction'] as String?,
   );
 }
