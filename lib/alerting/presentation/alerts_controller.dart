@@ -59,6 +59,29 @@ class AlertsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<String?> acknowledge(
+      String alertId,
+      String actionTaken,
+      AppStrings s,
+      ) async {
+    try {
+      final updated = await _api.acknowledgeAlert(
+        alertId: alertId,
+        accountId: _accountId,
+        actionTaken: actionTaken,
+      );
+      alerts = [for (final a in alerts) a.id == updated.id ? updated : a];
+      notifyListeners();
+      return null;
+    } on ApiException catch (e) {
+      return e.message;
+    } on NetworkException {
+      return s.t('errNetwork');
+    } catch (_) {
+      return s.t('errGeneric');
+    }
+  }
+
   @override
   void dispose() {
     _disposed = true;
