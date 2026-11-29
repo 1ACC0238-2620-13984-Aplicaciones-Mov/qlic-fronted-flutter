@@ -9,8 +9,8 @@ import '../../core/session/session_notifier.dart';
 import '../../monitoring/data/device_api.dart';
 import '../../monitoring/presentation/devices_controller.dart';
 import '../../monitoring/presentation/devices_page.dart';
+import '../../consumption/presentation/reports_page.dart';
 import 'dashboard_page.dart';
-import 'placeholder_page.dart';
 import 'profile_page.dart';
 
 class MainShell extends StatefulWidget {
@@ -35,7 +35,7 @@ class _MainShellState extends State<MainShell> {
       ),
       const DevicesPage(),
       const AlertsPage(),
-      PlaceholderPage(title: s.t('navReports')),
+      const ReportsPage(),
       ProfilePage(session: session),
     ];
 
