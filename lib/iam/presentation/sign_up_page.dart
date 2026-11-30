@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/l10n/app_strings.dart';
+import '../../core/util/open_url.dart';
+import '../../support/presentation/terms_page.dart';
 import '../domain/auth_repository.dart';
 import 'auth_controller.dart';
 import 'auth_widgets.dart';
@@ -90,6 +93,20 @@ class _SignUpPageState extends State<SignUpPage> {
             title: Text(s.t('acceptTerms')),
             controlAffinity: ListTileControlAffinity.leading,
             contentPadding: EdgeInsets.zero,
+          ),
+          Wrap(
+            children: [
+              TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const TermsPage()),
+                ),
+                child: Text(s.t('readTerms')),
+              ),
+              TextButton(
+                onPressed: () => openExternalUrl(context, AppConfig.privacyPolicyUrl),
+                child: Text(s.t('readPrivacy')),
+              ),
+            ],
           ),
           AuthError(controller: _controller),
           PrimaryButton(
