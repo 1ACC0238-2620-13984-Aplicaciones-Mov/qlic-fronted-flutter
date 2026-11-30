@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'core/l10n/app_strings.dart';
+import 'core/l10n/locale_notifier.dart';
 import 'core/session/session_notifier.dart';
 import 'core/theme/app_theme.dart';
 import 'home/presentation/main_shell.dart';
@@ -25,6 +26,7 @@ class QlicApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppStrings.supportedLocales,
+      locale: context.watch<LocaleNotifier>().locale,
       home: Consumer<SessionNotifier>(
         builder: (_, session, _) =>
         session.isSignedIn ? const MainShell() : const SignInPage(),

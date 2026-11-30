@@ -1,18 +1,19 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:ui' show PlatformDispatcher;
 
 import 'package:http/http.dart' as http;
 
 import '../config/app_config.dart';
+import '../l10n/locale_notifier.dart';
 import '../session/session_notifier.dart';
 import 'api_exception.dart';
 
 class ApiClient {
-  ApiClient(this._session, {http.Client? client})
+  ApiClient(this._session, {http.Client? client, this._locale})
       : _http = client ?? http.Client();
 
+  final LocaleNotifier? _locale;
   final SessionNotifier _session;
   final http.Client _http;
 
@@ -40,8 +41,7 @@ class ApiClient {
     Uri.parse('${AppConfig.apiBaseUrl}$path').replace(queryParameters: query);
     final isPublic = path.contains('/authentication/');
     final token = isPublic ? null : _session.session?.token;
-    final language =
-    PlatformDispatcher.instance.locale.languageCode == 'es' ? 'es-419' : 'en';
+    final language = _locale?.apiLanguage ?? 'en';
 
     final request = http.Request(method, uri)
       ..headers.addAll({
