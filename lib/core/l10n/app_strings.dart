@@ -113,6 +113,8 @@ class AppStrings {
       'readPrivacy': 'Read the privacy policy',
       'errOpenLink': 'Could not open the link.',
       'profileLegal': 'Legal',
+      'scanQr': 'Scan QR code',
+      'scanHint': 'Point the camera at the QR code of the device',
     },
     'es': {
       'appName': 'Qlic',
@@ -211,6 +213,8 @@ class AppStrings {
       'readPrivacy': 'Leer la política de privacidad',
       'errOpenLink': 'No se pudo abrir el enlace.',
       'profileLegal': 'Legal',
+      'scanQr': 'Escanear código QR',
+      'scanHint': 'Apunta la cámara al código QR del dispositivo',
     },
   };
 }

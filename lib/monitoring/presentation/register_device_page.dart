@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
 import '../../core/l10n/app_strings.dart';
 import 'devices_controller.dart';
+import 'qr_scanner_page.dart';
 
 class RegisterDevicePage extends StatefulWidget {
   const RegisterDevicePage({super.key, required this.controller});
@@ -25,6 +28,30 @@ class _RegisterDevicePageState extends State<RegisterDevicePage> {
     _serial.dispose();
     _model.dispose();
     super.dispose();
+  }
+
+  Future<void> _scan() async {
+    final value = await Navigator.of(context).push<String>(
+      MaterialPageRoute(builder: (_) => const QrScannerPage()),
+    );
+    if (value == null || !mounted) return;
+    setState(() => _qr.text = value);
+    _prefillFrom(value);
+  }
+
+  void _prefillFrom(String raw) {
+    try {
+      final data = jsonDecode(raw);
+      if (data is Map) {
+        final serial = data['serialNumber'];
+        final model = data['model'];
+        setState(() {
+          if (serial is String) _serial.text = serial;
+          if (model is String) _model.text = model;
+        });
+      }
+    } catch (_) {
+    }
   }
 
   Future<void> _submit() async {
@@ -64,6 +91,13 @@ class _RegisterDevicePageState extends State<RegisterDevicePage> {
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
+            OutlinedButton.icon(
+              onPressed: _loading ? null : _scan,
+              icon: const Icon(Icons.qr_code_scanner),
+              label: Text(s.t('scanQr')),
+              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+            ),
+            const SizedBox(height: 16),
             TextField(
               controller: _qr,
               decoration: InputDecoration(labelText: s.t('fieldQrPayload')),
